@@ -48,7 +48,7 @@ begin
 	order by source_id
 	limit p_batch_size;
 	
-	--raw -> stagging
+	--raw -> staging
 	
 	insert into stg.lego_sets (
 		set_id, set_name, release_year, theme, subtheme, theme_group,
@@ -117,14 +117,14 @@ begin
     	ls.minifigs,
     	ls.agerange_min,
     	ls.us_retailprice
-    	from stg.lego_sets ls
-    	join mart.dim_sets ds
+	from stg.lego_sets ls
+	join mart.dim_sets ds
     		on ds.set_id  = coalesce(ls.set_id, 'Unknown')
-    	join mart.dim_themes dt
+	join mart.dim_themes dt
     		on dt.theme_group  = coalesce(ls.theme_group, 'Unknown')
     		and dt.theme = coalesce(ls.theme, 'Unknown')
     		and  dt.subtheme = coalesce(ls.subtheme, 'Unknown')
-    	join mart.dim_categories dc
+	join mart.dim_categories dc
     		on dc.category = coalesce(ls.category, 'Unknown')
 	where row_id > (select coalesce(max(row_id), 0) from mart.fact_lego_sets)
 	order by ls.row_id;
